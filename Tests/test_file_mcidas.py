@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import struct
+from io import BytesIO
 
 import pytest
 
@@ -58,3 +59,27 @@ def test_valid_file() -> None:
         assert im.mode == "I;16B"
         assert im.size == (1800, 400)
         assert_image_equal_tofile(im, saved_file)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        {34: -1000},  # negative tile offset
+        {14: -1},  # negative stride
+        {15: -10},  # negative stride
+    ],
+)
+def test_negative_offset_or_stride(words: dict[int, int]) -> None:
+    area = [0] * 65
+    area[2] = 4
+    area[9] = 2
+    area[10] = 3
+    area[11] = 1
+    area[14] = 1
+    area[34] = 256
+    for index, value in words.items():
+        area[index] = value
+    data = struct.pack("!64i", *area[1:65]) + b"\x01\x02\x03\x04\x05\x06"
+
+    with pytest.raises(SyntaxError):
+        Image.open(BytesIO(data))

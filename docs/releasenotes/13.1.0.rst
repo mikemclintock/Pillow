@@ -93,6 +93,12 @@ Two new image processing operations are available in ImageOps.
 Other changes
 =============
 
+Invalid McIdas area files
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+McIdas area files with a negative data offset or row stride were opened,
+only to fail when loading. They are now rejected when opening.
+
 Repeated PNG transparency chunks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

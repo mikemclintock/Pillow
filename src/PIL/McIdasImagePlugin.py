@@ -66,6 +66,9 @@ class McIdasImageFile(ImageFile.ImageFile):
 
         offset = w[34] + w[15]
         stride = w[15] + w[10] * w[11] * w[14]
+        if offset < 0 or stride < 0:
+            msg = "Invalid McIdas area file"
+            raise SyntaxError(msg)
 
         self.tile = [ImageFile._Tile("raw", None, offset, (rawmode, stride, 1))]
 
