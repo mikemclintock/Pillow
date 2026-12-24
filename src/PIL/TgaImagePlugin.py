@@ -118,6 +118,9 @@ class TgaImageFile(ImageFile.ImageFile):
             self.info["id_section"] = self.fp.read(id_len)
 
         if colormaptype:
+            if s[7] not in {16, 24, 32}:
+                msg = "unknown TGA map depth"
+                raise SyntaxError(msg)
             start, size, mapdepth = i16(s, 3), i16(s, 5), s[7] // 8
             if self.mode == "P":
                 # read palette

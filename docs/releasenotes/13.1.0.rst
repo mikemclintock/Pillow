@@ -364,3 +364,10 @@ ICC profiles without a model
 
 When an ICC profile has a manufacturer but no model,
 :py:func:`~PIL.ImageCms.getProfileName` now returns the manufacturer name alone.
+
+Invalid TGA color map depth
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+TGA images with a color map entry size other than 16, 24 or 32 bits are now
+rejected when opening. Previously, sizes such as 17 or 25 bits were truncated
+to 16 or 24 bits, silently misreading the palette and pixel data.

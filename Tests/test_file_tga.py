@@ -76,6 +76,15 @@ def test_palette_depth_8() -> None:
         Image.open("Tests/images/p_8.tga")
 
 
+@pytest.mark.parametrize("mapdepth", (17, 23, 25, 31, 33, 39))
+def test_invalid_palette_depth(mapdepth: int) -> None:
+    with open("Tests/images/p_16.tga", "rb") as f:
+        data = bytearray(f.read())
+    data[7] = mapdepth
+    with pytest.raises(UnidentifiedImageError):
+        Image.open(BytesIO(data))
+
+
 def test_palette_depth_16(tmp_path: Path) -> None:
     with Image.open("Tests/images/p_16.tga") as im:
         assert im.palette is not None
