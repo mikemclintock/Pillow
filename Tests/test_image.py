@@ -1331,7 +1331,6 @@ class TestImage:
             "sgi_overrun_expandrow2.bin",
             "pcx_overrun.bin",
             "pcx_overrun2.bin",
-            "ossfuzz-4836216264589312.pcx",
             "01r_00.pcx",
         ],
     )

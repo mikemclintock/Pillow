@@ -81,6 +81,29 @@ def test_bad_image_size() -> None:
             pass
 
 
+@pytest.mark.parametrize("length", (10, 67))
+def test_truncated_header(length: int) -> None:
+    with open("Tests/images/pil184.pcx", "rb") as fp:
+        data = fp.read(length)
+
+    b = io.BytesIO(data)
+    with pytest.raises(SyntaxError, match="not a PCX file"):
+        with PcxImagePlugin.PcxImageFile(b):
+            pass
+
+
+@pytest.mark.parametrize("encoding", (2, 99))
+def test_bad_encoding(encoding: int) -> None:
+    with open("Tests/images/pil184.pcx", "rb") as fp:
+        data = bytearray(fp.read())
+    data[2] = encoding
+
+    b = io.BytesIO(data)
+    with pytest.raises(SyntaxError, match="not a PCX file"):
+        with PcxImagePlugin.PcxImageFile(b):
+            pass
+
+
 def test_unknown_mode() -> None:
     with open("Tests/images/pil184.pcx", "rb") as fp:
         data = fp.read()

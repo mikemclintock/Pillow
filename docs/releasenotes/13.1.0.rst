@@ -364,3 +364,11 @@ ICC profiles without a model
 
 When an ICC profile has a manufacturer but no model,
 :py:func:`~PIL.ImageCms.getProfileName` now returns the manufacturer name alone.
+
+PCX header validation
+^^^^^^^^^^^^^^^^^^^^^
+
+:py:class:`~PIL.PcxImagePlugin.PcxImageFile` now raises :py:exc:`SyntaxError`
+for a truncated PCX header or an encoding value other than 0 or 1 (RLE).
+Previously, a truncated header raised an error from integer unpacking, and other encoding values were
+accepted and decoded as RLE.

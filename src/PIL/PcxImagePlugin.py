@@ -60,7 +60,7 @@ class PcxImageFile(ImageFile.ImageFile):
         assert self.fp is not None
 
         s = self.fp.read(68)
-        if not _accept(s):
+        if len(s) < 68 or not _accept(s) or s[2] not in (0, 1):
             msg = "not a PCX file"
             raise SyntaxError(msg)
 
